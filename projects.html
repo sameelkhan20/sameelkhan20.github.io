@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>All Projects - Sameel Khan</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#222222',
+            secondary: '#7B7B7B',
+            tertiary: '#F8F8F8',
+            accent: '#000000',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif', 'system-ui'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    body {
+      background-color: #FAFAFA;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .logo-shape {
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%, 20% 50%, 50% 20%, 80% 50%, 50% 80%);
+    }
+
+    /* Filter styles */
+    .filter-btn {
+      padding: 0.5rem 1.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: 1px solid #E5E7EB;
+      border-radius: 9999px;
+      transition: all 0.3s ease;
+      color: #7B7B7B;
+      white-space: nowrap;
+    }
+    .filter-btn:hover {
+      border-color: #222222;
+      color: #222222;
+    }
+    .filter-btn.active {
+      background-color: #222222;
+      border-color: #222222;
+      color: #FFFFFF;
+    }
+
+    /* Project card transitions */
+    .project-card {
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .project-card.hide {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      position: absolute;
+      visibility: hidden;
+    }
+
+    /* Back to top */
+    #backToTop {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+    }
+    #backToTop.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="text-primary font-sans antialiased overflow-x-hidden selection:bg-black selection:text-white">
+
+<!-- BEGIN: Navigation Bar (Fixed) -->
+<nav id="main-nav" class="fixed top-0 left-0 w-full z-[100] flex justify-between items-center px-6 md:px-12 py-6 bg-transparent text-black transition-all duration-300">
+  <div class="flex items-center gap-2">
+    <a href="index.html" class="w-8 h-8 bg-black logo-shape block hover:scale-105 transition-transform"></a>
+  </div>
+  <ul class="hidden md:flex space-x-12 text-sm font-medium">
+    <li><a class="text-black hover:text-gray-500 transition-colors" href="index.html">Home</a></li>
+    <li><a class="text-black hover:text-gray-500 transition-colors" href="journey.html">Journey</a></li>
+    <li><a class="text-black hover:text-gray-500 transition-colors" href="projects.html">Projects</a></li>
+    <li><a class="text-black hover:text-gray-500 transition-colors" href="index.html#services">Services</a></li>
+  </ul>
+  <div class="flex items-center">
+    <a class="text-sm font-semibold border-b border-black pb-1 flex items-center group text-black hover:text-gray-500 hover:border-gray-500 transition-colors" href="https://wa.me/923126552882" target="_blank">
+      Let's Connect 
+      <span class="ml-1 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+    </a>
+  </div>
+</nav>
+
+<!-- BEGIN: All Projects Section -->
+<main class="relative py-32 pt-48 px-6 md:px-24 bg-[#FAFAFA] min-h-screen overflow-hidden">
+  
+  <!-- Subtle Technical Background Grid -->
+  <div class="absolute inset-0 pointer-events-none flex justify-center z-0">
+    <div class="w-full max-w-[1400px] h-full relative">
+      <!-- Vertical Lines -->
+      <div class="absolute top-0 bottom-0 left-[10%] w-[1px] bg-gray-200/70"></div>
+      <div class="absolute top-0 bottom-0 left-[50%] w-[1px] bg-gray-200/70"></div>
+      <div class="absolute top-0 bottom-0 right-[10%] w-[1px] bg-gray-200/70"></div>
+      
+      <!-- Horizontal Lines -->
+      <div class="absolute top-[18%] left-0 right-0 h-[1px] bg-gray-200/70"></div>
+      <div class="absolute top-[50%] left-0 right-0 h-[1px] bg-gray-200/70"></div>
+      <div class="absolute top-[82%] left-0 right-0 h-[1px] bg-gray-200/70"></div>
+
+      <!-- Intersections (+) -->
+      <div class="absolute top-[18%] left-[10%] text-gray-400 -translate-x-1/2 -translate-y-1/2 text-[10px] font-light">+</div>
+      <div class="absolute top-[18%] left-[50%] text-gray-400 -translate-x-1/2 -translate-y-1/2 text-[10px] font-light">+</div>
+      <div class="absolute top-[18%] right-[10%] text-gray-400 -translate-x-1/2 -translate-y-1/2 text-[10px] font-light">+</div>
+      
+      <div class="absolute top-[50%] left-[10%] text-gray-400 -translate-x-1/2 -translate-y-1/2 text-[10px] font-light">+</div>
+      <div class="absolute top-[50%] left-[50%] text-gray-400 -translate-x-1/2 -translate-y-1/2 text-[10px] font-light">+</div>
+      <div class="absolute top-[50%] right-[10%] text-gray-400 -translate-x-1/2 -translate-y-1/2 text-[10px] font-light">+</div>
+      
+      <div class="absolute top-[82%] left-[10%] text-gray-400 -translate-x-1/2 -translate-y-1/2 text-[10px] font-light">+</div>
+      <div class="absolute top-[82%] left-[50%] text-gray-400 -translate-x-1/2 -translate-y-1/2 text-[10px] font-light">+</div>
+      <div class="absolute top-[82%] right-[10%] text-gray-400 -translate-x-1/2 -translate-y-1/2 text-[10px] font-light">+</div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+    
+    <!-- AI & Generative Models Section -->
+    <div class="mb-32">
+      <div class="text-center mb-16">
+        <span class="inline-flex items-center px-4 py-1.5 bg-white border border-gray-200 shadow-sm rounded-full text-xs font-semibold tracking-widest text-primary mb-6">
+          <span class="w-1.5 h-1.5 bg-black rounded-full mr-2"></span> Artificial Intelligence
+        </span>
+        <h2 class="text-4xl md:text-5xl font-light tracking-tight text-primary reveal">AI & Generative Models</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- RaaS Platform -->
+        <div class="group cursor-pointer reveal" onclick="window.location='case-study-raas.html'">
+          <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200 relative mb-6">
+            <img src="images/proj_raas_dark.png" alt="RaaS Platform" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center scale-50 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19L19 5M19 5v10M19 5H9"></path></svg>
+              </div>
+            </div>
+          </div>
+          <span class="inline-block px-3 py-1 bg-black text-white rounded-full text-[9px] font-bold tracking-widest uppercase mb-3">FastAPI</span>
+          <h4 class="text-xl font-medium text-primary mb-2">RaaS Platform</h4>
+          <p class="text-secondary font-light text-sm line-clamp-2 mb-4">A WhatsApp-first RAG platform guaranteeing zero-hallucination for seamless enterprise integration.</p>
+          <a href="case-study-raas.html" class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-secondary group-hover:text-primary transition-colors pointer-events-none">
+            View Case Study <span class="ml-1.5">→</span>
+          </a>
+        </div>
+
+        <!-- DRai Diagnostic -->
+        <div class="group cursor-pointer reveal" style="transition-delay: 0.1s" onclick="window.location='case-study-drai.html'">
+          <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200 relative mb-6">
+            <img src="images/proj_drai_dark.png" alt="DRai Diagnostic" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center scale-50 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19L19 5M19 5v10M19 5H9"></path></svg>
+              </div>
+            </div>
+          </div>
+          <span class="inline-block px-3 py-1 bg-black text-white rounded-full text-[9px] font-bold tracking-widest uppercase mb-3">RAG</span>
+          <h4 class="text-xl font-medium text-primary mb-2">DRai Diagnostic</h4>
+          <p class="text-secondary font-light text-sm line-clamp-2 mb-4">An AI medical diagnostic assistant built using LLMs to generate structured diagnoses and treatment pathways.</p>
+          <a href="case-study-drai.html" class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-secondary group-hover:text-primary transition-colors pointer-events-none">
+            View Case Study <span class="ml-1.5">→</span>
+          </a>
+        </div>
+
+        <!-- YouTube RAG Chatbot -->
+        <div class="group cursor-pointer reveal" style="transition-delay: 0.2s" onclick="window.location='case-study-youtube.html'">
+          <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200 relative mb-6">
+            <img src="images/proj_youtube_rag_1783704341956.png" alt="YouTube Video Chatbot" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center scale-50 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19L19 5M19 5v10M19 5H9"></path></svg>
+              </div>
+            </div>
+          </div>
+          <span class="inline-block px-3 py-1 bg-black text-white rounded-full text-[9px] font-bold tracking-widest uppercase mb-3">LangChain</span>
+          <h4 class="text-xl font-medium text-primary mb-2">YouTube RAG Chatbot</h4>
+          <p class="text-secondary font-light text-sm line-clamp-2 mb-4">A Retrieval-Augmented Generation chatbot that turns any YouTube video into an interactive knowledge base.</p>
+          <a href="case-study-youtube.html" class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-secondary group-hover:text-primary transition-colors pointer-events-none">
+            View Case Study <span class="ml-1.5">→</span>
+          </a>
+        </div>
+
+        <!-- Customer Churn -->
+        <div class="group cursor-pointer reveal" onclick="window.location='case-study-churn.html'">
+          <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200 relative mb-6">
+            <img src="images/proj_customer_churn_1783704304872.png" alt="Customer Churn" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center scale-50 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19L19 5M19 5v10M19 5H9"></path></svg>
+              </div>
+            </div>
+          </div>
+          <span class="inline-block px-3 py-1 bg-black text-white rounded-full text-[9px] font-bold tracking-widest uppercase mb-3">Machine Learning</span>
+          <h4 class="text-xl font-medium text-primary mb-2">Customer Churn Prediction</h4>
+          <p class="text-secondary font-light text-sm line-clamp-2 mb-4">Built an end-to-end churn prediction pipeline using Random Forest and XGBoost for robust data modeling.</p>
+          <a href="case-study-churn.html" class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-secondary group-hover:text-primary transition-colors pointer-events-none">
+            View Case Study <span class="ml-1.5">→</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- Vision & Object Detection Section -->
+    <div class="mb-32 pt-12 border-t border-gray-200">
+      <div class="text-center mb-16">
+        <span class="inline-flex items-center px-4 py-1.5 bg-white border border-gray-200 shadow-sm rounded-full text-xs font-semibold tracking-widest text-primary mb-6">
+          <span class="w-1.5 h-1.5 bg-black rounded-full mr-2"></span> Computer Vision
+        </span>
+        <h2 class="text-4xl md:text-5xl font-light tracking-tight text-primary reveal">Vision & Object Detection</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Accident Detection -->
+        <div class="group cursor-pointer reveal" onclick="window.location='case-study-accident.html'">
+          <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200 relative mb-6">
+            <img src="images/proj_accident_detection_1783704277515.png" alt="Accident Detection" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center scale-50 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19L19 5M19 5v10M19 5H9"></path></svg>
+              </div>
+            </div>
+          </div>
+          <span class="inline-block px-3 py-1 bg-black text-white rounded-full text-[9px] font-bold tracking-widest uppercase mb-3">YOLOv11</span>
+          <h4 class="text-xl font-medium text-primary mb-2">Accident Detection</h4>
+          <p class="text-secondary font-light text-sm line-clamp-2 mb-4">Real-time incident detection system on live traffic feeds, triggering automated emergency WhatsApp alerts.</p>
+          <a href="case-study-accident.html" class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-secondary group-hover:text-primary transition-colors pointer-events-none">
+            View Case Study <span class="ml-1.5">→</span>
+          </a>
+        </div>
+
+        <!-- AI Image Analyzer -->
+        <div class="group cursor-pointer reveal" style="transition-delay: 0.1s" onclick="window.location='case-study-vision.html'">
+          <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200 relative mb-6">
+            <img src="images/proj_vision_dark.png" alt="Vision Analyzer" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center scale-50 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19L19 5M19 5v10M19 5H9"></path></svg>
+              </div>
+            </div>
+          </div>
+          <span class="inline-block px-3 py-1 bg-black text-white rounded-full text-[9px] font-bold tracking-widest uppercase mb-3">OpenAI Vision</span>
+          <h4 class="text-xl font-medium text-primary mb-2">AI Image Analyzer</h4>
+          <p class="text-secondary font-light text-sm line-clamp-2 mb-4">A web application using OpenAI Vision API to analyze damaged materials and generate automated DIY repair suggestions.</p>
+          <a href="case-study-vision.html" class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-secondary group-hover:text-primary transition-colors pointer-events-none">
+            View Case Study <span class="ml-1.5">→</span>
+          </a>
+        </div>
+
+        <!-- AI Teachable -->
+        <div class="group cursor-pointer reveal" style="transition-delay: 0.2s" onclick="window.location='case-study-teachable.html'">
+          <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200 relative mb-6">
+            <img src="images/proj_teachable_dark.png" alt="AI Teachable Machine" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center scale-50 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19L19 5M19 5v10M19 5H9"></path></svg>
+              </div>
+            </div>
+          </div>
+          <span class="inline-block px-3 py-1 bg-black text-white rounded-full text-[9px] font-bold tracking-widest uppercase mb-3">Transfer Learning</span>
+          <h4 class="text-xl font-medium text-primary mb-2">AI Teachable Machine</h4>
+          <p class="text-secondary font-light text-sm line-clamp-2 mb-4">An open-source Python implementation of Google's Teachable Machine allowing custom image classification training.</p>
+          <a href="case-study-teachable.html" class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-secondary group-hover:text-primary transition-colors pointer-events-none">
+            View Case Study <span class="ml-1.5">→</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- Web Architecture & APIs Section -->
+    <div class="mb-32 pt-12 border-t border-gray-200">
+      <div class="text-center mb-16">
+        <span class="inline-flex items-center px-4 py-1.5 bg-white border border-gray-200 shadow-sm rounded-full text-xs font-semibold tracking-widest text-primary mb-6">
+          <span class="w-1.5 h-1.5 bg-black rounded-full mr-2"></span> Full-Stack & Backend
+        </span>
+        <h2 class="text-4xl md:text-5xl font-light tracking-tight text-primary reveal">Web Applications & APIs</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Atelier Try-On -->
+        <div class="group cursor-pointer reveal" onclick="window.location='case-study-atelier.html'">
+          <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200 relative mb-6">
+            <img src="images/proj_atelier_tryon_1783704256758.png" alt="Atelier Try-On" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center scale-50 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19L19 5M19 5v10M19 5H9"></path></svg>
+              </div>
+            </div>
+          </div>
+          <span class="inline-block px-3 py-1 bg-black text-white rounded-full text-[9px] font-bold tracking-widest uppercase mb-3">Next.js 15</span>
+          <h4 class="text-xl font-medium text-primary mb-2">Atelier Try-On</h4>
+          <p class="text-secondary font-light text-sm line-clamp-2 mb-4">An advanced AI Virtual Try-On app mapping garments onto user photos seamlessly with swappable backends.</p>
+          <a href="case-study-atelier.html" class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-secondary group-hover:text-primary transition-colors pointer-events-none">
+            View Case Study <span class="ml-1.5">→</span>
+          </a>
+        </div>
+
+        <!-- Core Auth -->
+        <div class="group cursor-pointer reveal" style="transition-delay: 0.1s" onclick="window.location='case-study-auth.html'">
+          <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200 relative mb-6">
+            <img src="images/proj_core_auth_1783704294830.png" alt="Core Auth System" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center scale-50 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19L19 5M19 5v10M19 5H9"></path></svg>
+              </div>
+            </div>
+          </div>
+          <span class="inline-block px-3 py-1 bg-black text-white rounded-full text-[9px] font-bold tracking-widest uppercase mb-3">JWT & Redis</span>
+          <h4 class="text-xl font-medium text-primary mb-2">Core Auth API</h4>
+          <p class="text-secondary font-light text-sm line-clamp-2 mb-4">Built an asynchronous REST API with FastAPI, PostgreSQL, and token blacklisting. Fully automated CI/CD.</p>
+          <a href="case-study-auth.html" class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-secondary group-hover:text-primary transition-colors pointer-events-none">
+            View Case Study <span class="ml-1.5">→</span>
+          </a>
+        </div>
+
+        <!-- Ramadan Portal -->
+        <div class="group cursor-pointer reveal" style="transition-delay: 0.2s" onclick="window.location='case-study-ramadan.html'">
+          <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200 relative mb-6">
+            <img src="images/proj_ramadan_portal_1783704351213.png" alt="Ramadan Portal" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center scale-50 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19L19 5M19 5v10M19 5H9"></path></svg>
+              </div>
+            </div>
+          </div>
+          <span class="inline-block px-3 py-1 bg-black text-white rounded-full text-[9px] font-bold tracking-widest uppercase mb-3">React & FastAPI</span>
+          <h4 class="text-xl font-medium text-primary mb-2">Ramadan Donation Portal</h4>
+          <p class="text-secondary font-light text-sm line-clamp-2 mb-4">A comprehensive platform to facilitate charitable donations with an integrated AI chatbot for 24/7 assistance.</p>
+          <a href="case-study-ramadan.html" class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-secondary group-hover:text-primary transition-colors pointer-events-none">
+            View Case Study <span class="ml-1.5">→</span>
+          </a>
+        </div>
+
+        <!-- Medical Store POS -->
+        <div class="group cursor-pointer reveal" onclick="window.location='case-study-medical.html'">
+          <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200 relative mb-6">
+            <img src="images/proj_medical_pos_1783707507374.png" alt="Medical Store POS" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center scale-50 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19L19 5M19 5v10M19 5H9"></path></svg>
+              </div>
+            </div>
+          </div>
+          <span class="inline-block px-3 py-1 bg-black text-white rounded-full text-[9px] font-bold tracking-widest uppercase mb-3">FastAPI</span>
+          <h4 class="text-xl font-medium text-primary mb-2">Medical Store POS</h4>
+          <p class="text-secondary font-light text-sm line-clamp-2 mb-4">A fast, reliable Point of Sale and inventory management system for pharmacies with a local SQLite database.</p>
+          <a href="case-study-medical.html" class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-secondary group-hover:text-primary transition-colors pointer-events-none">
+            View Case Study <span class="ml-1.5">→</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Call to Action Section -->
+<section class="py-32 px-6 md:px-24 bg-[#F2F2F2] text-center border-t border-gray-200">
+  <div class="max-w-4xl mx-auto reveal">
+    <h2 class="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-primary mb-6">Got a Vision? Let's Bring It to Life!</h2>
+    <p class="text-secondary font-light text-lg md:text-xl leading-relaxed mb-12">I'm always excited to collaborate on new and innovative projects. Whether you're starting from scratch or refining an existing idea.</p>
+    <a href="index.html#contact" class="inline-flex items-center text-sm font-semibold uppercase tracking-widest border-b border-primary pb-1 hover:text-secondary hover:border-secondary transition-colors text-primary">
+      Let's Connect <span class="ml-2 font-normal text-lg">↗</span>
+    </a>
+  </div>
+</section>
+
+
+<!-- BEGIN: Footer / Contact Section -->
+<footer id="contact" class="bg-[#181818] text-white pt-16 md:pt-20 pb-8 relative overflow-hidden">
+  
+  <!-- Stylish Grey Lines in Top Right Corner -->
+  <div class="absolute top-0 right-0 w-64 h-64 pointer-events-none opacity-20">
+    <div class="absolute top-12 right-0 w-48 h-[1px] bg-white"></div>
+    <div class="absolute top-24 right-0 w-32 h-[1px] bg-white"></div>
+    <div class="absolute top-0 right-12 w-[1px] h-48 bg-white"></div>
+    <div class="absolute top-0 right-24 w-[1px] h-32 bg-white"></div>
+    <div class="absolute top-12 right-12 w-1.5 h-1.5 bg-white rounded-full translate-x-1/2 -translate-y-1/2"></div>
+  </div>
+
+  <!-- Content Section -->
+  <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-start gap-16 relative z-10 mb-12">
+    
+    <!-- Left Side: Heading & Email -->
+    <div class="w-full md:w-1/2">
+      <h2 class="text-5xl md:text-7xl font-light tracking-tighter mb-4 leading-none">Let's build<br>the future.</h2>
+      <a href="mailto:sameelkhan1999@gmail.com" class="inline-block text-base md:text-lg font-light tracking-tight hover:text-gray-300 transition-colors mt-6">
+        sameelkhan1999@gmail.com
+      </a>
+    </div>
+    
+    <!-- Right Side: Social Links -->
+    <div class="w-full md:w-1/2 flex flex-col md:items-end justify-center pt-4 md:pt-12">
+      <div class="flex flex-col space-y-6 md:text-right">
+        <a href="https://linkedin.com/in/sameelkhan" target="_blank" class="text-gray-400 hover:text-white transition-colors font-light tracking-widest uppercase text-[13px]">LinkedIn</a>
+        <a href="https://github.com/sameelkhan20" target="_blank" class="text-gray-400 hover:text-white transition-colors font-light tracking-widest uppercase text-[13px]">GitHub</a>
+        <a href="mailto:sameelkhan1999@gmail.com" class="text-gray-400 hover:text-white transition-colors font-light tracking-widest uppercase text-[13px]">Email</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="relative max-w-7xl mx-auto px-6 md:px-12 mt-12 pt-6 border-t border-white/5 text-center md:text-right">
+    <p class="text-gray-600 text-[10px] font-light uppercase tracking-[0.3em]">
+      © 2026 Sameel Khan.
+    </p>
+  </div>
+</footer>
+
+<!-- Floating Back to Top Button -->
+<button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-black transition-colors z-50 focus:outline-none" aria-label="Back to top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 15l7-7 7 7" />
+  </svg>
+</button>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Reveal Animation on Scroll
+    const reveals = document.querySelectorAll(".reveal");
+    const revealOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      const elementVisible = 100;
+      
+      reveals.forEach((reveal) => {
+        const elementTop = reveal.getBoundingClientRect().top;
+        if (elementTop < windowHeight - elementVisible) {
+          reveal.classList.add("active");
+        }
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll(); // Trigger once on load
+
+    // Navigation freeze logic
+    const nav = document.getElementById("main-nav");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        nav.classList.add("py-4");
+        nav.classList.remove("py-6");
+      } else {
+        nav.classList.add("py-6");
+        nav.classList.remove("py-4");
+      }
+    });
+
+    // Back to Top Button Logic
+    const backToTopBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 500) {
+        backToTopBtn.classList.add("visible");
+      } else {
+        backToTopBtn.classList.remove("visible");
+      }
+    });
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+
+  });
+</script>
+</body>
+</html>

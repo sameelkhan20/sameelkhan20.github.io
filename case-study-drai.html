@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Case Study: DRai Diagnostic Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#222222',
+            secondary: '#7B7B7B',
+            tertiary: '#F8F8F8',
+            accent: '#000000',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif', 'system-ui'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    body {
+      background-color: #FAFAFA;
+    }
+
+    .logo-shape {
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%, 20% 50%, 50% 20%, 80% 50%, 50% 80%);
+    }
+  </style>
+</head>
+<body class="text-primary font-sans antialiased overflow-x-hidden selection:bg-black selection:text-white">
+
+<!-- BEGIN: Navigation Bar -->
+<nav id="main-nav" class="fixed top-0 left-0 w-full z-[100] flex justify-between items-center px-6 md:px-12 py-6 bg-[#FAFAFA]/90 backdrop-blur-md shadow-sm transition-all duration-300">
+  <div class="flex items-center gap-2">
+    <a href="index.html" class="w-8 h-8 bg-primary logo-shape block hover:scale-105 transition-transform"></a>
+  </div>
+  <ul class="hidden md:flex space-x-12 text-sm font-medium">
+    <li><a class="hover:text-secondary transition-colors" href="journey.html">Journey</a></li>
+    <li><a class="hover:text-secondary transition-colors text-secondary" href="projects.html">Projects</a></li>
+    <li><a class="hover:text-secondary transition-colors" href="index.html#services">Services</a></li>
+    <li><a class="hover:text-secondary transition-colors" href="index.html#blog">Blog</a></li>
+  </ul>
+  <div class="flex items-center">
+    <a class="text-sm font-semibold border-b border-primary pb-1 flex items-center group" href="index.html#contact">
+      Let's Connect 
+      <span class="ml-1 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+    </a>
+  </div>
+</nav>
+
+<!-- BEGIN: Case Study Header -->
+<header class="pt-48 pb-20 px-6 md:px-24 bg-white border-b border-gray-100">
+  <div class="max-w-4xl mx-auto">
+    <a href="projects.html" class="text-secondary text-sm font-medium hover:text-primary mb-8 inline-flex items-center transition-colors">
+      â† Back to Projects
+    </a>
+    <h1 class="text-5xl md:text-6xl font-light tracking-tight mt-8 mb-6">DRai Diagnostic</h1>
+    <p class="text-xl text-secondary font-light leading-relaxed">AI medical diagnostic assistant built using LLMs and a RAG pipeline.</p>
+    
+    <div class="mt-12 flex flex-wrap gap-4">
+      <span class="px-4 py-2 bg-gray-100 text-xs font-semibold tracking-widest uppercase rounded-sm">LLMs</span>
+      <span class="px-4 py-2 bg-gray-100 text-xs font-semibold tracking-widest uppercase rounded-sm">Python</span>
+      <span class="px-4 py-2 bg-gray-100 text-xs font-semibold tracking-widest uppercase rounded-sm">Flask</span>
+      <span class="px-4 py-2 bg-gray-100 text-xs font-semibold tracking-widest uppercase rounded-sm">RAG</span>
+    </div>
+  </div>
+</header>
+
+<!-- BEGIN: Main Content -->
+<main class="py-20 px-6 md:px-24">
+  <article class="max-w-4xl mx-auto prose prose-lg prose-gray prose-headings:font-light prose-h2:text-3xl prose-h2:mt-16 prose-h2:mb-8 prose-h3:text-2xl prose-a:text-primary prose-a:border-b prose-a:border-primary prose-a:no-underline hover:prose-a:text-secondary">
+    
+    <h2>1. The Problem (Masla Kya Tha?)</h2>
+    <p>Doctors aur medical professionals ko patients ki reports parh kar diagnosis karne mein kaafi waqt lagta hai. Agar standard AI (jaise ChatGPT) use kiya jaye toh usme hallucination ka dar hota hai, jo medical field mein bilkul acceptable nahi hai. Ek aisa system chahiye tha jo strictly medically verified data par rely kare.</p>
+
+    <h2>2. The Solution (Kya Banaya?)</h2>
+    <p>Maine <strong>DRai</strong> banaya, jo ek advanced AI medical diagnostic assistant hai. Yeh system RAG (Retrieval-Augmented Generation) pipeline ka istemal karta hai. Iska faida yeh hai ke yeh sirf trusted medical literature se knowledge nikal kar doctor ko possible diagnosis aur treatment options suggest karta hai, jisse hallucination ka risk zero ho jata hai.</p>
+
+    <h2>3. Logic & Working (Kaise Kaam Karta Hai?)</h2>
+    <ul>
+      <li><strong>Data Retrieval:</strong> Jab patient ka data input kiya jata hai, system LangChain ke zariye pehle medical knowledge base mein search karta hai aur relevant cases nikalta hai (RAG).</li>
+      <li><strong>AI Generation:</strong> Yeh relevant medical context ek Large Language Model (LLM) ko diya jata hai. Model is context ko follow karte hue ek structured aur accurate diagnosis generate karta hai.</li>
+      <li><strong>Backend System:</strong> Saara processing <strong>Flask</strong> backend par hota hai. Users ki profiles, history aur logs ko securely <strong>PostgreSQL</strong> database mein store kiya jata hai taakay future mein unhein easily access kiya ja sake.</li>
+    </ul>
+
+  </article>
+</main>
+
+<!-- BEGIN: Footer -->
+<footer class="py-32 px-6 md:px-24 bg-primary text-white mt-20">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-16">
+    <div class="w-full md:w-1/2">
+      <h2 class="text-5xl md:text-7xl font-light tracking-tighter mb-8 leading-none">Let's build<br>the future.</h2>
+      <a href="mailto:sameelkhan1999@gmail.com" class="text-xl md:text-2xl font-light border-b border-white/30 pb-2 hover:border-white transition-colors">
+        sameelkhan1999@gmail.com
+      </a>
+    </div>
+    
+    <div class="w-full md:w-1/2 flex flex-col md:items-end space-y-8">
+      <div class="flex flex-col space-y-4 md:text-right">
+        <a href="https://linkedin.com/in/sameelkhan" target="_blank" class="text-gray-400 hover:text-white transition-colors font-light tracking-widest uppercase text-[11px]">LinkedIn</a>
+        <a href="https://github.com/sameelkhan20" target="_blank" class="text-gray-400 hover:text-white transition-colors font-light tracking-widest uppercase text-[11px]">GitHub</a>
+        <a href="mailto:sameelkhan1999@gmail.com" class="text-gray-400 hover:text-white transition-colors font-light tracking-widest uppercase text-[11px]">Email</a>
+      </div>
+      <p class="text-gray-500 text-[10px] font-light uppercase tracking-[0.3em] pt-8">
+        © 2026 Sameel Khan.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
