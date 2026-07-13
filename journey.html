@@ -71,13 +71,29 @@
     <li><a class="text-black hover:text-gray-500 transition-colors" href="projects.html">Projects</a></li>
     <li><a class="text-black hover:text-gray-500 transition-colors" href="index.html#services">Services</a></li>
   </ul>
-  <div class="flex items-center">
-    <a class="text-sm font-semibold border-b border-black pb-1 flex items-center group text-black hover:text-gray-500 hover:border-gray-500 transition-colors" href="https://wa.me/923126552882" target="_blank">
+  <div class="flex items-center gap-4">
+    <a class="hidden md:flex text-sm font-semibold border-b border-black pb-1 items-center group text-black hover:text-gray-500 hover:border-gray-500 transition-colors" href="https://wa.me/923126552882" target="_blank">
       Let's Connect 
       <span class="ml-1 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
     </a>
+    <button id="mobile-menu-btn" class="md:hidden flex flex-col justify-center items-center w-8 h-8 z-[101]">
+      <span class="w-6 h-0.5 bg-black transition-all duration-300 mb-1.5" id="bar1"></span>
+      <span class="w-6 h-0.5 bg-black transition-all duration-300 mb-1.5" id="bar2"></span>
+      <span class="w-6 h-0.5 bg-black transition-all duration-300" id="bar3"></span>
+    </button>
   </div>
 </nav>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 bg-[#FAFAFA] z-[99] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+  <ul class="flex flex-col items-center space-y-8 text-xl font-medium">
+    <li><a class="text-black hover:text-gray-500 transition-colors mobile-link" href="index.html">Home</a></li>
+    <li><a class="text-black hover:text-gray-500 transition-colors mobile-link" href="journey.html">Journey</a></li>
+    <li><a class="text-black hover:text-gray-500 transition-colors mobile-link" href="projects.html">Projects</a></li>
+    <li><a class="text-black hover:text-gray-500 transition-colors mobile-link" href="index.html#services">Services</a></li>
+    <li><a class="text-black hover:text-gray-500 transition-colors mobile-link" href="https://wa.me/923126552882" target="_blank">Let's Connect</a></li>
+  </ul>
+</div>
+
 
 <main class="py-32 pt-40 px-6 md:px-16 max-w-[1400px] mx-auto min-h-screen">
   
@@ -343,6 +359,41 @@
     window.addEventListener("scroll", revealOnScroll);
     revealOnScroll();
   });
+</script>
+<script>
+    // Mobile Menu Logic
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const bar1 = document.getElementById("bar1");
+    const bar2 = document.getElementById("bar2");
+    const bar3 = document.getElementById("bar3");
+    const mobileLinks = document.querySelectorAll(".mobile-link");
+
+    if (mobileMenuBtn && mobileMenu) {
+      let isMenuOpen = false;
+      const toggleMenu = () => {
+        isMenuOpen = !isMenuOpen;
+        if (isMenuOpen) {
+          mobileMenu.classList.remove("opacity-0", "pointer-events-none");
+          mobileMenu.classList.add("opacity-100", "pointer-events-auto");
+          bar1.classList.add("translate-y-2", "rotate-45");
+          bar2.classList.add("opacity-0");
+          bar3.classList.add("-translate-y-2", "-rotate-45");
+        } else {
+          mobileMenu.classList.add("opacity-0", "pointer-events-none");
+          mobileMenu.classList.remove("opacity-100", "pointer-events-auto");
+          bar1.classList.remove("translate-y-2", "rotate-45");
+          bar2.classList.remove("opacity-0");
+          bar3.classList.remove("-translate-y-2", "-rotate-45");
+        }
+      };
+      mobileMenuBtn.addEventListener("click", toggleMenu);
+      mobileLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          if (isMenuOpen) toggleMenu();
+        });
+      });
+    }
 </script>
 </body>
 </html>
