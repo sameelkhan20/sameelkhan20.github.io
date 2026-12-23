@@ -97,22 +97,33 @@
 
 <main class="py-32 pt-40 px-6 md:px-16 max-w-[1400px] mx-auto min-h-screen">
   
-  <!-- Top Section: About & Stats Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 mb-24">
+  <!-- Top Section: About, Stats & Experience Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-20 items-stretch">
     
-    <!-- Left Column (About Me) -->
-    <div class="md:col-span-4 flex flex-col justify-between reveal">
+    <!-- Left Column (About Me + CV Actions) -->
+    <div class="lg:col-span-4 flex flex-col justify-between reveal">
       <div>
         <h1 class="text-5xl lg:text-6xl font-light tracking-tight text-primary mb-6">About Me</h1>
         <p class="text-secondary font-light leading-relaxed text-sm lg:text-base">
-          I specialize in designing and deploying scalable Artificial Intelligence systems. From training foundational models to building autonomous agents, I bridge the gap between complex mathematics and elegant user experiences.
+          AI Engineer with 1+ year of hands-on experience building and deploying Generative AI products—LLM agents, RAG pipelines, and computer vision systems on FastAPI, PostgreSQL, and Redis.
           <br><br>
-          With a strong foundation in Machine Learning, Computer Vision, and Natural Language Processing, my work focuses on efficiency, precision, and solving real-world problems through logic.
+          Currently at Facon, where I built five full-scale AI systems from scratch to production in two months, automating marketing, SEO, and product research workflows previously handled by a team of 16.
         </p>
+
+        <!-- CV Action Buttons -->
+        <div class="mt-8 flex flex-wrap items-center gap-6">
+          <a href="assets/Sameel_Khan_CV.pdf" download="Sameel_Khan_CV.pdf" class="inline-flex items-center justify-center px-6 py-3 bg-[#181818] text-white text-[11px] font-semibold uppercase tracking-[0.2em] rounded-sm hover:bg-black hover:shadow-lg transition-all hover:-translate-y-0.5">
+            Download CV
+            <svg class="w-4 h-4 ml-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          </a>
+          <a href="assets/Sameel_Khan_CV.pdf" target="_blank" class="inline-flex items-center text-[11px] font-semibold uppercase tracking-[0.2em] border-b border-[#181818] pb-1 text-[#181818] hover:text-gray-500 hover:border-gray-500 transition-colors">
+            View PDF <span class="ml-1.5 font-normal text-sm">↗</span>
+          </a>
+        </div>
       </div>
       
       <!-- Hand-drawn arrow SVG pointing to the middle card -->
-      <div class="mt-12 hidden md:flex justify-end pr-8">
+      <div class="hidden lg:flex justify-end pr-8 mt-8">
         <svg class="drawn-arrow" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M10 90 Q 30 20 90 10 M 70 5 L 90 10 L 80 30" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -120,15 +131,15 @@
     </div>
 
     <!-- Middle Column (White Card) -->
-    <div class="md:col-span-4 reveal bg-white p-6 lg:p-8 rounded-xl shadow-[0_4px_40px_rgba(0,0,0,0.03)] flex flex-col justify-between h-full" style="transition-delay: 0.1s;">
+    <div class="lg:col-span-4 reveal bg-white p-6 lg:p-8 rounded-xl shadow-[0_4px_40px_rgba(0,0,0,0.03)] flex flex-col justify-between h-full" style="transition-delay: 0.1s;">
       <div>
         <!-- Globe Icon -->
         <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mb-6">
           <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
         </div>
         <h2 class="text-3xl font-light tracking-tight mb-4 text-primary">1+ Year</h2>
-        <p class="text-sm font-light text-secondary leading-relaxed max-w-[200px]">
-          Of hands-on experience as an intermediate AI Engineer, building and deploying production-ready intelligence.
+        <p class="text-sm font-light text-secondary leading-relaxed max-w-[240px]">
+          Of hands-on experience as an AI Engineer, shipping 5+ full-scale production AI systems from scratch.
         </p>
       </div>
       
@@ -138,66 +149,54 @@
       </div>
     </div>
 
-    <!-- Right Column (Experience & Education) -->
-    <div class="md:col-span-4 flex flex-col gap-10 reveal" style="transition-delay: 0.2s;">
+    <!-- Right Column (Dedicated Experience Timeline) -->
+    <div class="lg:col-span-4 flex flex-col justify-center reveal" style="transition-delay: 0.2s;">
       
       <!-- Experience Section -->
-      <div class="space-y-6">
+      <div class="space-y-7">
         <h3 class="text-3xl font-light text-primary mb-2">Experience</h3>
         
-        <!-- Experience 1 -->
+        <!-- Experience 1: Facon -->
         <div class="flex items-start gap-4">
           <div class="mt-1.5 w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 text-white shadow-md">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
           </div>
           <div>
-            <h4 class="text-base font-medium text-primary mb-1">AI Engineering Intern <span class="text-secondary font-light">— SMIT</span></h4>
-            <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">May 2026 - Present</p>
+            <h4 class="text-base font-medium text-primary mb-1">Junior AI Engineer <span class="text-secondary font-light">— Facon, Karachi</span></h4>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <p class="text-[10px] uppercase tracking-widest text-gray-400">Sep 2026 - Present</p>
+              <span class="px-2 py-0.5 bg-black text-white rounded-full text-[9px] font-semibold tracking-widest uppercase">CURRENT</span>
+            </div>
             <p class="text-sm font-light text-secondary leading-relaxed">
-              Architecting production-ready ML and Generative AI pipelines. Engineered RAG systems using vectorDBs, reducing AI hallucination by 25%. Built secure scalable APIs with FastAPI and much more.
+              Built and deployed 5 full-scale production AI systems in 2 months for a multi-store Shopify &amp; WooCommerce fashion group (FastAPI, PostgreSQL, Docker/Traefik, 2,000+ tests)—automating social ops, trend research, SEO blogging, Meta ad planning, an 8-app SSO portal, and an order ledger for work previously done by a team of 16.
+            </p>
+          </div>
+        </div>
+
+        <!-- Experience 2: SMIT -->
+        <div class="flex items-start gap-4">
+          <div class="mt-1.5 w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 text-white shadow-md">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          </div>
+          <div>
+            <h4 class="text-base font-medium text-primary mb-1">AI Engineering Intern <span class="text-secondary font-light">— SMIT, Karachi</span></h4>
+            <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">May 2026 - Aug 2026</p>
+            <p class="text-sm font-light text-secondary leading-relaxed">
+              Designed and deployed secure REST APIs with FastAPI, PostgreSQL, and Redis (JWT auth, connection pooling) handling 1,000+ daily requests. Delivered GenAI pipelines, multimodal chatbots, computer vision systems, and GitHub Actions CI/CD.
             </p>
           </div>
         </div>
         
-        <!-- Experience 2 -->
+        <!-- Experience 3: Wenawa -->
         <div class="flex items-start gap-4">
           <div class="mt-1.5 w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 text-white shadow-md">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
           </div>
           <div>
-            <h4 class="text-base font-medium text-primary mb-1">AI Engineer Intern <span class="text-secondary font-light">— Wenawa</span></h4>
+            <h4 class="text-base font-medium text-primary mb-1">AI Engineer Intern <span class="text-secondary font-light">— Wenawa Solutions</span></h4>
             <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">Apr 2025 - Aug 2025</p>
             <p class="text-sm font-light text-secondary leading-relaxed">
-              Contributed to Generative AI projects involving LLM fine-tuning and deployment. Developed real-world solutions using PyTorch and TensorFlow.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Education Section -->
-      <div class="space-y-6">
-        <h3 class="text-3xl font-light text-primary mb-2">Education</h3>
-        
-        <div class="flex items-start gap-4">
-          <div class="mt-1.5 w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 text-white shadow-md">
-            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2l2.5 5.5L18 8l-4 4 1 5.5-5-3-5 3 1-5.5-4-4 5.5-.5z"/></svg>
-          </div>
-          <div>
-            <h4 class="text-base font-medium text-primary mb-1">BS Software Engineering <span class="text-secondary font-light">— SSUET</span></h4>
-            <p class="text-sm font-light text-secondary leading-relaxed">
-              Currently engineering my academic foundation into real-world logic with a stellar <strong class="font-medium text-primary">3.66 CGPA</strong>. Deeply focused on advanced Data Structures, Algorithms, and Architecture.
-            </p>
-          </div>
-        </div>
-        
-        <div class="flex items-start gap-4">
-          <div class="mt-1.5 w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 text-white shadow-md">
-            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2l2.5 5.5L18 8l-4 4 1 5.5-5-3-5 3 1-5.5-4-4 5.5-.5z"/></svg>
-          </div>
-          <div>
-            <h4 class="text-base font-medium text-primary mb-1">AI & Data Science <span class="text-secondary font-light">— SMIT</span></h4>
-            <p class="text-sm font-light text-secondary leading-relaxed">
-              Mastered everything from neural networks and TensorFlow to architecting robust Generative AI pipelines that solve complex enterprise problems.
+              Contributed to 3 Generative AI products including HealthTune, an AI medical scribe; built RAG pipelines with LLM integration, data scraping workflows, and customer churn analysis.
             </p>
           </div>
         </div>
@@ -206,8 +205,99 @@
     </div>
   </div>
 
+  <!-- Middle Section: Education & Highlights Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24 pt-16 border-t border-gray-200/80 reveal">
+    
+    <!-- Left White Card: Education -->
+    <div class="bg-white p-8 rounded-2xl shadow-[0_4px_40px_rgba(0,0,0,0.03)] border border-gray-100">
+      <h3 class="text-3xl font-light text-primary mb-8">Education</h3>
+      
+      <div class="space-y-8">
+        <div class="flex items-start gap-4">
+          <div class="mt-1.5 w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 text-white shadow-md">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2l2.5 5.5L18 8l-4 4 1 5.5-5-3-5 3 1-5.5-4-4 5.5-.5z"/></svg>
+          </div>
+          <div>
+            <h4 class="text-base font-medium text-primary mb-1">BS Software Engineering <span class="text-secondary font-light">— SSUET, Karachi</span></h4>
+            <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">2022 - 2026</p>
+            <p class="text-sm font-light text-secondary leading-relaxed">
+              Sir Syed University of Engineering and Technology — graduated with a <strong class="font-medium text-primary">3.66 / 4.00 CGPA</strong>, focused on Data Structures, Algorithms, and Software Architecture.
+            </p>
+          </div>
+        </div>
+        
+        <div class="flex items-start gap-4">
+          <div class="mt-1.5 w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 text-white shadow-md">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2l2.5 5.5L18 8l-4 4 1 5.5-5-3-5 3 1-5.5-4-4 5.5-.5z"/></svg>
+          </div>
+          <div>
+            <h4 class="text-base font-medium text-primary mb-1">AI &amp; Data Science Engineering <span class="text-secondary font-light">— SMIT</span></h4>
+            <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">Mar 2025 - Apr 2026</p>
+            <p class="text-sm font-light text-secondary leading-relaxed">
+              Comprehensive certification covering PyTorch, TensorFlow, Computer Vision, and production Generative AI &amp; RAG pipelines.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right White Card: Highlights & Stack -->
+    <div class="bg-white p-8 rounded-2xl shadow-[0_4px_40px_rgba(0,0,0,0.03)] border border-gray-100 flex flex-col justify-between">
+      <div>
+        <h3 class="text-3xl font-light text-primary mb-8">Highlights &amp; Stack</h3>
+        
+        <div class="space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="mt-1.5 w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 text-white shadow-md">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+            </div>
+            <div>
+              <h4 class="text-base font-medium text-primary mb-1">2nd Place, SSUET Semester Project Competition</h4>
+              <p class="text-sm font-light text-secondary leading-relaxed">
+                Symptom-Based Medical Diagnostic Assistant (AI/ML).
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="mt-1.5 w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 text-white shadow-md">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+            </div>
+            <div>
+              <h4 class="text-base font-medium text-primary mb-1">Open Source on GitHub</h4>
+              <p class="text-sm font-light text-secondary leading-relaxed">
+                DRai healthcare AI, YOLOv11 detectors (number plate, helmet, mask), and JWT auth module.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Core Stack Pills -->
+      <div class="pt-6 mt-6 border-t border-gray-100">
+        <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-3">Core Stack</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 bg-gray-100 text-primary rounded-full text-[11px] font-medium">LangGraph</span>
+          <span class="px-3 py-1 bg-gray-100 text-primary rounded-full text-[11px] font-medium">FastAPI</span>
+          <span class="px-3 py-1 bg-gray-100 text-primary rounded-full text-[11px] font-medium">PostgreSQL</span>
+          <span class="px-3 py-1 bg-gray-100 text-primary rounded-full text-[11px] font-medium">Redis</span>
+          <span class="px-3 py-1 bg-gray-100 text-primary rounded-full text-[11px] font-medium">Docker</span>
+          <span class="px-3 py-1 bg-gray-100 text-primary rounded-full text-[11px] font-medium">Traefik</span>
+          <span class="px-3 py-1 bg-gray-100 text-primary rounded-full text-[11px] font-medium">PyTorch</span>
+          <span class="px-3 py-1 bg-gray-100 text-primary rounded-full text-[11px] font-medium">CLIP</span>
+          <span class="px-3 py-1 bg-gray-100 text-primary rounded-full text-[11px] font-medium">YOLOv11</span>
+          <span class="px-3 py-1 bg-gray-100 text-primary rounded-full text-[11px] font-medium">Next.js</span>
+          <span class="px-3 py-1 bg-gray-100 text-primary rounded-full text-[11px] font-medium">Celery</span>
+          <span class="px-3 py-1 bg-gray-100 text-primary rounded-full text-[11px] font-medium">GitHub Actions</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
   <!-- Bottom Section: Certifications Grid -->
-  <div class="mt-32 reveal">
+  <div class="mt-20 reveal">
+    <h3 class="text-3xl font-light text-primary mb-10">Certifications</h3>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       
       <!-- Cert 1 (PNG) -->
