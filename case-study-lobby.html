@@ -101,8 +101,8 @@
   <div class="max-w-4xl mx-auto mb-16">
     <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-secondary mb-4">Interactive Video Walkthrough</p>
     <div class="w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-xl border border-gray-200/80 relative group">
-      <video id="case-study-video" class="w-full h-full object-contain" controls playsinline preload="metadata" poster="images/proj_lobby_light.png">
-        <source src="videos/lobby.mp4" type="video/mp4">
+      <video id="case-study-video" class="w-full h-full object-contain" controls playsinline preload="metadata">
+        <source src="videos/lobby.mp4#t=2" type="video/mp4">
         Your browser does not support the video tag.
       </video>
       <button id="video-play-overlay" type="button" aria-label="Play demo video" class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/25 to-black/10 flex flex-col items-center justify-center transition-opacity duration-300 cursor-pointer focus:outline-none">
@@ -177,17 +177,28 @@
   const video = document.getElementById("case-study-video");
   const overlay = document.getElementById("video-play-overlay");
   if (video && overlay) {
+    let hasStarted = false;
     const hideOverlay = () => {
       overlay.classList.add("opacity-0", "pointer-events-none");
     };
+    const rewindOnce = () => {
+      if (!hasStarted) {
+        hasStarted = true;
+        video.currentTime = 0;
+      }
+    };
     overlay.addEventListener("click", () => {
       hideOverlay();
+      rewindOnce();
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {});
       }
     });
-    video.addEventListener("play", hideOverlay);
+    video.addEventListener("play", () => {
+      hideOverlay();
+      rewindOnce();
+    });
   }
 </script>
 <script>
