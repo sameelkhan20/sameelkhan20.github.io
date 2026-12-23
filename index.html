@@ -448,38 +448,38 @@
             </div>
 
             <div class="space-y-32">
-                <!-- Project 1 (RaaS) -->
-                <div class="flex flex-col md:flex-row gap-12 items-center reveal group cursor-pointer" onclick="window.location='case-study-raas.html'">
-                    <div class="w-full md:w-3/5 overflow-hidden bg-gray-100 aspect-[4/3] relative rounded-lg">
-                        <img src="images/proj_raas_light.png" alt="RaaS Platform"
+                <!-- Project 1 (Social Agent Platform) -->
+                <div class="flex flex-col md:flex-row gap-12 items-center reveal group cursor-pointer" onclick="window.location='case-study-social-agent.html'">
+                    <div class="w-full md:w-3/5 overflow-hidden bg-gray-100 aspect-[4/3] relative rounded-lg border border-gray-200/60">
+                        <img src="images/proj_social_agent_light.png" alt="Social Agent Platform"
                             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out">
                     </div>
                     <div class="w-full md:w-2/5 md:pl-10">
-                        <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-secondary mb-4">FastAPI • Python • RAG</p>
+                        <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-secondary mb-4">FastAPI • LangGraph • Meta Graph API</p>
                         <h4
                             class="text-3xl font-light tracking-tight mb-4 group-hover:translate-x-2 transition-transform duration-300 text-primary">
-                            RaaS Platform</h4>
-                        <p class="text-secondary font-light leading-relaxed mb-8">A WhatsApp-first RAG platform guaranteeing zero-hallucination for seamless enterprise integration.</p>
-                        <a href="case-study-raas.html"
+                            Social Agent Platform</h4>
+                        <p class="text-secondary font-light leading-relaxed mb-8">Autonomous multi-platform AI social media engine automating content creation, Vision QA posters, scheduling, and 24/7 smart inbox replies across 5 channels.</p>
+                        <a href="case-study-social-agent.html"
                             class="inline-flex items-center text-sm font-medium border-b border-gray-300 pb-1 group-hover:border-primary transition-colors text-primary pointer-events-none">
                             Case Study
                         </a>
                     </div>
                 </div>
 
-                <!-- Project 2 (AI Teachable) -->
-                <div class="flex flex-col md:flex-row-reverse gap-12 items-center reveal group cursor-pointer" onclick="window.location='case-study-teachable.html'">
-                    <div class="w-full md:w-3/5 overflow-hidden bg-gray-100 aspect-[4/3] relative rounded-lg">
-                        <img src="images/proj_teachable_light.png" alt="AI Teachable Machine"
+                <!-- Project 2 (Product Hunt — Ecommerce AI) -->
+                <div class="flex flex-col md:flex-row-reverse gap-12 items-center reveal group cursor-pointer" onclick="window.location='case-study-product-hunt.html'">
+                    <div class="w-full md:w-3/5 overflow-hidden bg-gray-100 aspect-[4/3] relative rounded-lg border border-gray-200/60">
+                        <img src="images/proj_product_hunt_light.png" alt="Product Hunt — Ecommerce AI"
                             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out">
                     </div>
                     <div class="w-full md:w-2/5 md:pr-10">
-                        <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-secondary mb-4">Computer Vision • Transfer Learning</p>
+                        <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-secondary mb-4">FastAPI • CLIP • Generative AI</p>
                         <h4
                             class="text-3xl font-light tracking-tight mb-4 group-hover:-translate-x-2 transition-transform duration-300 text-primary">
-                            AI Teachable Machine</h4>
-                        <p class="text-secondary font-light leading-relaxed mb-8">An open-source Python implementation of Google's Teachable Machine allowing custom image classification training.</p>
-                        <a href="case-study-teachable.html"
+                            Product Hunt — Ecommerce AI</h4>
+                        <p class="text-secondary font-light leading-relaxed mb-8">End-to-end fashion trend research and e-commerce automation pipeline turning one reference photo into 6 studio angles, SEO listings, and multi-store Shopify/WooCommerce sync.</p>
+                        <a href="case-study-product-hunt.html"
                             class="inline-flex items-center text-sm font-medium border-b border-gray-300 pb-1 group-hover:border-primary transition-colors text-primary pointer-events-none">
                             Case Study
                         </a>
@@ -537,12 +537,12 @@
             const nav = document.getElementById("main-nav");
 
             const revealOnScroll = () => {
-                // Navbar freeze effect
-                if (window.scrollY > 50) {
-                    nav.classList.add("bg-[#FAFAFA]/90", "backdrop-blur-md", "shadow-sm", "py-4");
+                // Navbar freeze effect (translucent frosted glass)
+                if (window.scrollY > 30) {
+                    nav.classList.add("bg-[#FAFAFA]/75", "backdrop-blur-md", "shadow-sm", "border-b", "border-black/5", "py-4");
                     nav.classList.remove("bg-transparent", "py-6");
                 } else {
-                    nav.classList.remove("bg-[#FAFAFA]/90", "backdrop-blur-md", "shadow-sm", "py-4");
+                    nav.classList.remove("bg-[#FAFAFA]/75", "backdrop-blur-md", "shadow-sm", "border-b", "border-black/5", "py-4");
                     nav.classList.add("bg-transparent", "py-6");
                 }
 
